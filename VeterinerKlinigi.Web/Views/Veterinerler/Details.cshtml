@@ -1,0 +1,38 @@
+@model VeterinerKlinigi.Web.Models.Veteriner
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Veteriner</h4>
+    <hr />
+    <dl class="row">
+    <dt class="col-sm-3">Ad soyad</dt>
+    <dd class="col-sm-9">@Model.AdSoyad</dd>
+
+    <dt class="col-sm-3">Uzmanlık alanları</dt>
+    <dd class="col-sm-9">@Model.UzmanlikAlanlari</dd>
+
+    <dt class="col-sm-3">Giriş hesabı</dt>
+    <dd class="col-sm-9">@(Model.Kullanici?.Email)</dd>
+
+    <dt class="col-sm-3">Verebildiği hizmetler</dt>
+    <dd class="col-sm-9">
+        @if (Model.Hizmetler.Count == 0)
+        {
+            <span>Kayıtlı hizmet yok.</span>
+        }
+        else
+        {
+            @string.Join(", ", Model.Hizmetler.OrderBy(h => h.Ad).Select(h => h.Ad))
+        }
+    </dd>
+</dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

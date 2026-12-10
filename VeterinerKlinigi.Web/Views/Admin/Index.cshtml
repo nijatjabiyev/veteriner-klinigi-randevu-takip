@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Admin Paneli";
+}
+
+<h1>Admin Paneli</h1>
+<p>Klinik çalışma saatleri, hizmetler ve veteriner hekimler için yönetim alanı.</p>
+<a asp-controller="Hizmetler" asp-action="Index" class="btn btn-primary">Hizmetleri yönet</a>
+<a asp-controller="KlinikCalismaSaatleri" asp-action="Index" class="btn btn-primary">
+    Klinik çalışma saatleri
+</a>
+<a asp-controller="Veterinerler" asp-action="Index" class="btn btn-primary">Veteriner hekimleri yönet</a>
+<a asp-controller="VeterinerMusaitlikleri" asp-action="Index" class="btn btn-primary">Hekim müsaitlikleri</a>
