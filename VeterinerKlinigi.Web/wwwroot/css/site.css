@@ -29,3 +29,29 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+.hayvanlar-sayfasi {
+    max-width: 960px;
+    margin: 2rem auto;
+}
+
+.bos-liste {
+    padding: 1.25rem;
+    color: #435955;
+    background-color: #f3f8f7;
+    border: 1px solid #d7e6e2;
+    border-radius: 8px;
+}
+
+.btn-primary {
+    color: white;
+    background-color: #17675f;
+    border-color: #17675f;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-primary:active {
+    color: white;
+    background-color: #10544d;
+    border-color: #10544d;
+}

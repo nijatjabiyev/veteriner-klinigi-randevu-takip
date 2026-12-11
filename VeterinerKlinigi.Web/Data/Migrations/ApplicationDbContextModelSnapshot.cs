@@ -228,6 +228,71 @@ namespace VeterinerKlinigi.Web.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("VeterinerKlinigi.Web.Models.AsiKaydi", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("AsiAdi")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EvcilHayvanId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly?>("SonrakiDozTarihi")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly>("YapildigiTarih")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EvcilHayvanId");
+
+                    b.ToTable("AsiKayitlari");
+                });
+
+            modelBuilder.Entity("VeterinerKlinigi.Web.Models.EvcilHayvan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateOnly>("DogumTarihi")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Irk")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Kilo")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SahipId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Tur")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SahipId");
+
+                    b.ToTable("EvcilHayvanlar");
+                });
+
             modelBuilder.Entity("VeterinerKlinigi.Web.Models.Hizmet", b =>
                 {
                     b.Property<int>("Id")
@@ -392,6 +457,28 @@ namespace VeterinerKlinigi.Web.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("VeterinerKlinigi.Web.Models.AsiKaydi", b =>
+                {
+                    b.HasOne("VeterinerKlinigi.Web.Models.EvcilHayvan", "EvcilHayvan")
+                        .WithMany("AsiKayitlari")
+                        .HasForeignKey("EvcilHayvanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EvcilHayvan");
+                });
+
+            modelBuilder.Entity("VeterinerKlinigi.Web.Models.EvcilHayvan", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Sahip")
+                        .WithMany()
+                        .HasForeignKey("SahipId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Sahip");
+                });
+
             modelBuilder.Entity("VeterinerKlinigi.Web.Models.Veteriner", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "Kullanici")
@@ -412,6 +499,11 @@ namespace VeterinerKlinigi.Web.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Veteriner");
+                });
+
+            modelBuilder.Entity("VeterinerKlinigi.Web.Models.EvcilHayvan", b =>
+                {
+                    b.Navigation("AsiKayitlari");
                 });
 #pragma warning restore 612, 618
         }

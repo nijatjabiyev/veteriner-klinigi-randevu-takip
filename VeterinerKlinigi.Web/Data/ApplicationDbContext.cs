@@ -16,4 +16,6 @@ public class ApplicationDbContext : IdentityDbContext
     public DbSet<KlinikCalismaSaati> KlinikCalismaSaatleri => Set<KlinikCalismaSaati>();
     public DbSet<Veteriner> Veterinerler => Set<Veteriner>();
     public DbSet<VeterinerMusaitligi> VeterinerMusaitlikleri => Set<VeterinerMusaitligi>();
+    public DbSet<EvcilHayvan> EvcilHayvanlar => Set<EvcilHayvan>();
+public DbSet<AsiKaydi> AsiKayitlari => Set<AsiKaydi>();
 }

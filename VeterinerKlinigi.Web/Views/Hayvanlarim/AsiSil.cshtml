@@ -1,0 +1,24 @@
+@model VeterinerKlinigi.Web.Models.AsiKaydi
+
+@{
+    ViewData["Title"] = "Aşı kaydını sil";
+}
+
+<section class="hayvanlar-sayfasi">
+    <h1 class="h3 mb-3">Aşı kaydını sil</h1>
+
+    <p>
+        <strong>@(Model.EvcilHayvan?.Ad)</strong> için
+        <strong>@(Model.YapildigiTarih?.ToString("dd.MM.yyyy"))</strong>
+        tarihinde kaydedilen <strong>@Model.AsiAdi</strong>
+        aşı kaydını silmek istiyor musun?
+        Bu işlem geri alınamaz.
+    </p>
+
+    <form asp-action="AsiSil" asp-route-id="@Model.Id"
+          method="post" class="d-flex gap-2">
+        <a asp-action="Detay" asp-route-id="@Model.EvcilHayvanId"
+           class="btn btn-outline-secondary">Vazgeç</a>
+        <button type="submit" class="btn btn-danger">Aşı kaydını sil</button>
+    </form>
+</section>
