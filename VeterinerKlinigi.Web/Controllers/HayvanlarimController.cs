@@ -143,6 +143,14 @@ public async Task<IActionResult> SilOnayla(int id)
     if (hayvan == null)
         return NotFound();
 
+    if (await _context.Randevular
+    .AnyAsync(r => r.EvcilHayvanId == id))
+{
+    TempData["SilmeUyarisi"] =
+        "Bu evcil hayvana ait randevu kayıtları bulunduğu için silme işlemi gerçekleştirilemedi.";
+
+    return RedirectToAction(nameof(Index));
+}
     _context.EvcilHayvanlar.Remove(hayvan);
     await _context.SaveChangesAsync();
 

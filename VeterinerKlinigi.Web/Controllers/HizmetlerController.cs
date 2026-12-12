@@ -137,19 +137,29 @@ namespace VeterinerKlinigi.Web.Controllers
         }
 
         // POST: Hizmetler/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var hizmet = await _context.Hizmetler.FindAsync(id);
-            if (hizmet != null)
-            {
-                _context.Hizmetler.Remove(hizmet);
-            }
+       [HttpPost, ActionName("Delete")]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> DeleteConfirmed(int id)
+{
+    var hizmet = await _context.Hizmetler.FindAsync(id);
 
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
+    if (hizmet == null)
+        return NotFound();
+
+    if (await _context.Randevular
+        .AnyAsync(r => r.HizmetId == id))
+    {
+        TempData["SilmeUyarisi"] =
+            "Bu hizmete ait randevu kayıtları bulunduğu için silme işlemi gerçekleştirilemedi.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    _context.Hizmetler.Remove(hizmet);
+    await _context.SaveChangesAsync();
+
+    return RedirectToAction(nameof(Index));
+}
 
         private bool HizmetExists(int id)
         {

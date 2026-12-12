@@ -220,6 +220,16 @@ public async Task<IActionResult> DeleteConfirmed(
     if (veteriner == null)
         return NotFound();
 
+    if (await _context.Randevular
+    .AnyAsync(r => r.VeterinerId == id))
+{
+    await islem.RollbackAsync();
+
+    TempData["SilmeUyarisi"] =
+        "Bu veteriner hekime ait randevu kayıtları bulunduğu için silme işlemi gerçekleştirilemedi.";
+
+    return RedirectToAction(nameof(Index));
+}
     var hesap = veteriner.Kullanici;
 
     if (hesap != null && await kullaniciYoneticisi.IsInRoleAsync(hesap, "Veteriner"))

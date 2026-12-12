@@ -55,3 +55,167 @@ body {
     background-color: #10544d;
     border-color: #10544d;
 }
+/* Randevu alma sayfası */
+
+.randevu-sayfasi {
+    max-width: 880px;
+    margin: 35px auto;
+}
+
+.randevu-kart {
+    background-color: #ffffff;
+    border: 1px solid #e1e8e5;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.randevu-sayfasi h1 {
+    color: #204b43;
+    font-weight: 600;
+}
+
+.randevu-sayfasi h2 {
+    color: #204b43;
+    font-weight: 600;
+}
+
+.randevu-kart .form-label {
+    font-weight: 500;
+    color: #344740;
+}
+
+.randevu-kart .form-control,
+.randevu-kart .form-select {
+    border-radius: 7px;
+    min-height: 43px;
+}
+
+.randevu-kart .form-control:focus,
+.randevu-kart .form-select:focus {
+    border-color: #176b5d;
+    box-shadow: 0 0 0 3px rgba(23, 107, 93, 0.12);
+}
+
+.randevu-kart .btn-success {
+    background-color: #176b5d;
+    border-color: #176b5d;
+}
+
+.randevu-kart .btn-success:hover {
+    background-color: #105448;
+    border-color: #105448;
+}
+
+.saat-dugmesi {
+    min-width: 85px;
+    padding: 8px 15px;
+    border-radius: 7px;
+    color: #176b5d;
+    border-color: #176b5d;
+    font-weight: 500;
+}
+
+.saat-dugmesi:hover,
+.saat-dugmesi.active {
+    color: white;
+    background-color: #176b5d;
+    border-color: #176b5d;
+}
+
+@media (max-width: 576px) {
+    .randevu-kart {
+        padding: 18px;
+    }
+
+    .randevu-sayfasi {
+        margin: 20px auto;
+    }
+
+    .saat-dugmesi {
+        min-width: 72px;
+        padding: 7px 12px;
+    }
+}
+/* Randevularım sayfası */
+
+.randevu-listesi {
+    max-width: 1120px;
+    margin: 35px auto;
+}
+
+.randevu-listesi h1 {
+    color: #204b43;
+    font-weight: 600;
+}
+
+.randevu-listesi .btn-success {
+    background-color: #176b5d;
+    border-color: #176b5d;
+}
+
+.randevu-listesi .btn-success:hover {
+    background-color: #105448;
+    border-color: #105448;
+}
+
+.randevu-tablo-kart {
+    background-color: white;
+    border: 1px solid #e1e8e5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.randevu-tablo-kart thead th {
+    background-color: #f0f7f5;
+    color: #294f47;
+    font-weight: 600;
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.randevu-tablo-kart tbody td {
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.randevu-tablo-kart tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Randevu durum etiketleri */
+
+.durum-etiketi {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.durum-bekliyor {
+    background-color: #fff3cd;
+    color: #795b00;
+}
+
+.durum-onaylandi {
+    background-color: #d9f3e5;
+    color: #14633e;
+}
+
+.durum-reddedildi {
+    background-color: #fce1e1;
+    color: #a12626;
+}
+
+.durum-tamamlandi {
+    background-color: #e0edff;
+    color: #20569b;
+}
+
+.durum-iptal {
+    background-color: #e9ecef;
+    color: #495057;
+}

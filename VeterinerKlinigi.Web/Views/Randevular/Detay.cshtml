@@ -1,0 +1,190 @@
+@using VeterinerKlinigi.Web.Models
+@model Randevu
+
+@{
+    ViewData["Title"] = "Randevu detayları";
+
+    var durumSinifi = Model.Durum switch
+    {
+        RandevuDurumu.Bekliyor => "durum-bekliyor",
+        RandevuDurumu.Onaylandi => "durum-onaylandi",
+        RandevuDurumu.Reddedildi => "durum-reddedildi",
+        RandevuDurumu.Tamamlandi => "durum-tamamlandi",
+        RandevuDurumu.IptalEdildi => "durum-iptal",
+        _ => "durum-iptal"
+    };
+}
+
+<section class="randevu-sayfasi">
+
+    <div class="d-flex justify-content-between
+                align-items-center flex-wrap gap-2 mb-4">
+
+        <h1 class="h3 mb-0">Randevu detayları</h1>
+
+        <a asp-action="Index"
+           class="btn btn-sm btn-outline-secondary">
+            ← Randevularıma dön
+        </a>
+
+    </div>
+
+    <div class="randevu-kart">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2 mb-4">
+
+            <div>
+                <h2 class="h4 mb-1">
+                    @(Model.EvcilHayvan?.Ad)
+                </h2>
+
+                <span class="text-muted">
+                    @(Model.EvcilHayvan?.Tur) ·
+                    @(Model.EvcilHayvan?.Irk)
+                </span>
+            </div>
+
+            <span class="durum-etiketi @durumSinifi">
+                @Html.DisplayFor(model => model.Durum)
+            </span>
+
+        </div>
+
+        <hr />
+
+        <div class="row g-4 mt-1">
+
+            <div class="col-md-6">
+                <small class="text-muted">Hizmet</small>
+                <div class="fw-semibold mt-1">
+                    @(Model.Hizmet?.Ad)
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Veteriner hekim</small>
+                <div class="fw-semibold mt-1">
+                    @(Model.Veteriner?.AdSoyad)
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Randevu tarihi</small>
+                <div class="fw-semibold mt-1">
+                    @Model.BaslangicZamani.ToString("dd.MM.yyyy")
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Randevu saati</small>
+                <div class="fw-semibold mt-1">
+                    @Model.BaslangicZamani.ToString("HH:mm")
+                    -
+                    @Model.BitisZamani.ToString("HH:mm")
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Hizmet süresi</small>
+                <div class="fw-semibold mt-1">
+                    @Model.SureDakika dakika
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <small class="text-muted">Ücret</small>
+                <div class="fw-semibold text-success mt-1">
+                    @Model.Ucret.ToString("N2") TL
+                </div>
+            </div>
+
+        </div>
+
+        @if (Model.Durum == RandevuDurumu.Bekliyor)
+        {
+            <div class="alert alert-warning mt-4 mb-0">
+                Randevunuz henüz onaylanmadı.
+                Veteriner hekim veya yönetici onayı bekleniyor.
+            </div>
+        }
+
+     @if (Model.BaslangicZamani > DateTime.Now &&
+    (Model.Durum == RandevuDurumu.Bekliyor ||
+     Model.Durum == RandevuDurumu.Onaylandi))
+{
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+
+        @if (Model.Durum == RandevuDurumu.Bekliyor)
+        {
+            <a asp-action="Duzenle"
+               asp-route-id="@Model.Id"
+               class="btn btn-outline-success px-3">
+
+                Randevuyu düzenle
+
+            </a>
+        }
+
+        <form asp-action="Iptal"
+              asp-route-id="@Model.Id"
+              method="post"
+              class="m-0"
+              onsubmit="return confirm('Randevunuzu iptal etmek istediğinize emin misiniz?');">
+
+            <button type="submit"
+                    class="btn btn-outline-danger px-3">
+
+                Randevuyu iptal et
+
+            </button>
+
+        </form>
+
+    </div>
+}
+
+@if (Model.Durum == RandevuDurumu.IptalEdildi ||
+     Model.Durum == RandevuDurumu.Reddedildi)
+{
+    <div class="mt-4">
+
+        <form asp-action="Sil"
+              asp-route-id="@Model.Id"
+              method="post"
+              onsubmit="return confirm('Bu randevu kaydı kalıcı olarak silinecek. Emin misiniz?');">
+
+            <button type="submit"
+                    class="btn btn-outline-danger px-3">
+
+                Randevu kaydını sil
+
+            </button>
+
+        </form>
+
+    </div>
+}
+        @if (Model.Durum == RandevuDurumu.Tamamlandi)
+        {
+            <hr class="my-4" />
+
+            <h2 class="h5">Muayene notu</h2>
+
+            @if (string.IsNullOrWhiteSpace(Model.MuayeneNotu))
+            {
+                <p class="text-muted mb-0">
+                    Henüz muayene notu eklenmedi.
+                </p>
+            }
+            else
+            {
+                <p class="mb-0">
+                    @Model.MuayeneNotu
+                </p>
+            }
+        }
+
+    </div>
+
+</section>

@@ -1,0 +1,21 @@
+@if (TempData["SilmeUyarisi"] is string mesaj)
+{
+    <div class="alert alert-warning alert-dismissible fade show
+                rounded-3 shadow-sm mb-4"
+         role="alert">
+
+        <div class="fw-semibold mb-1">
+            Silme işlemi gerçekleştirilemedi
+        </div>
+
+        <div class="small">
+            @mesaj
+        </div>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Kapat">
+        </button>
+    </div>
+}

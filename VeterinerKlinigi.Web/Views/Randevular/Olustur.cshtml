@@ -1,0 +1,342 @@
+@model VeterinerKlinigi.Web.ViewModels.RandevuFormViewModel
+
+@{
+    var duzenleme = Model.Id > 0;
+
+    ViewData["Title"] = duzenleme
+        ? "Randevuyu düzenle"
+        : "Randevu al";
+}
+
+<section class="randevu-sayfasi">
+
+  <h1 class="h3 mb-2">@ViewData["Title"]</h1>
+
+    <p class="text-muted mb-4">
+        Evcil hayvanınız için uygun hizmeti, hekimi ve saati seçin.
+    </p>
+    @if (TempData["BasariMesaji"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show"
+         role="alert">
+
+        <strong>İşlem başarılı.</strong>
+
+        @TempData["BasariMesaji"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Kapat">
+        </button>
+
+    </div>
+}
+    <div class="randevu-kart">
+
+        @if (Model.Hayvanlar.Count == 0)
+        {
+            <div class="alert alert-info">
+                Randevu alabilmek için önce bir evcil hayvan eklemelisiniz.
+            </div>
+
+            <a asp-controller="Hayvanlarim" asp-action="Ekle"
+               class="btn btn-success">
+                Hayvan ekle
+            </a>
+        }
+        else
+        {
+           <form asp-action="@(duzenleme ? "Duzenle" : "Olustur")"
+      asp-route-id="@(duzenleme ? Model.Id.ToString() : null)"
+      method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="EvcilHayvanId"
+                               class="form-label"></label>
+
+                        <select asp-for="EvcilHayvanId"
+                                asp-items="Model.Hayvanlar"
+                                class="form-select">
+                            <option value="">Hayvanınızı seçin</option>
+                        </select>
+
+                        <span asp-validation-for="EvcilHayvanId"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="HizmetId"
+                               class="form-label"></label>
+
+                        <select asp-for="HizmetId"
+                                asp-items="Model.Hizmetler"
+                                class="form-select">
+                            <option value="">Hizmet seçin</option>
+                        </select>
+
+                        <span asp-validation-for="HizmetId"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="VeterinerId"
+                               class="form-label"></label>
+
+                        <select asp-for="VeterinerId"
+                                asp-items="Model.Veterinerler"
+                                class="form-select">
+                            <option value="">Veteriner hekim seçin</option>
+                        </select>
+
+                        <span asp-validation-for="VeterinerId"
+                              class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Tarih"
+                               class="form-label"></label>
+
+                        <input asp-for="Tarih"
+                               type="date"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                               class="form-control" />
+
+                        <span asp-validation-for="Tarih"
+                              class="text-danger small"></span>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <h2 class="h5 mb-3">Uygun saatler</h2>
+
+                <div id="saatler"
+                     class="d-flex flex-wrap gap-2"
+                     aria-live="polite">
+
+                    <span class="text-muted small">
+                        Hizmet, veteriner hekim ve tarih seçiniz.
+                    </span>
+
+                </div>
+
+                <input asp-for="Saat" type="hidden" />
+
+                <span asp-validation-for="Saat"
+                      class="text-danger small"></span>
+
+                <hr class="my-4" />
+
+                <div class="d-flex flex-wrap gap-2">
+
+<button type="submit"
+        id="randevuKaydet"
+        class="btn btn-success px-4"
+        disabled>
+
+    @(duzenleme ? "Değişiklikleri kaydet" : "Randevu oluştur")
+
+</button>
+
+                    <a asp-controller="Randevular"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Vazgeç
+                    </a>
+
+                </div>
+
+            </form>
+        }
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(function () {
+
+            const hizmet = $("#HizmetId");
+            const veteriner = $("#VeterinerId");
+            const tarih = $("#Tarih");
+            const saat = $("#Saat");
+            const saatler = $("#saatler");
+            const kaydet = $("#randevuKaydet");
+            const randevuId = @Model.Id;
+let ilkSaat = '@(Model.Saat?.ToString("HH:mm"))';
+
+            let veterinerIstegi;
+            let saatIstegi;
+
+            function saatleriTemizle(mesaj) {
+
+                if (saatIstegi) {
+                    saatIstegi.abort();
+                }
+
+                saat.val("");
+                kaydet.prop("disabled", true);
+
+                saatler.empty().append(
+                    $("<span>")
+                        .addClass("text-muted small")
+                        .text(mesaj)
+                );
+            }
+
+            hizmet.on("change", function () {
+                ilkSaat = "";
+
+                const hizmetId = hizmet.val();
+
+                if (veterinerIstegi) {
+                    veterinerIstegi.abort();
+                }
+
+                veteriner.empty().append(
+                    new Option("Veteriner hekim seçin", "")
+                );
+
+                saatleriTemizle(
+                    "Hizmet, veteriner hekim ve tarih seçiniz."
+                );
+
+                if (!hizmetId) {
+                    return;
+                }
+
+                veterinerIstegi = $.getJSON(
+                    '@Url.Action("VeterinerleriGetir", "Randevular")',
+                    { hizmetId: hizmetId }
+                )
+                .done(function (sonuc) {
+
+                    if (sonuc.length === 0) {
+                        saatleriTemizle(
+                            "Bu hizmeti veren veteriner bulunamadı."
+                        );
+                        return;
+                    }
+
+                    sonuc.forEach(function (hekim) {
+                        veteriner.append(
+                            new Option(hekim.adSoyad, hekim.id)
+                        );
+                    });
+
+                })
+                .fail(function (istek, durum) {
+
+                    if (durum !== "abort") {
+                        saatleriTemizle(
+                            "Veterinerler yüklenemedi. Tekrar deneyiniz."
+                        );
+                    }
+
+                });
+            });
+
+            function uygunSaatleriYukle() {
+
+                const hizmetId = hizmet.val();
+                const veterinerId = veteriner.val();
+                const secilenTarih = tarih.val();
+
+                saatleriTemizle(
+                    "Hizmet, veteriner hekim ve tarih seçiniz."
+                );
+
+                if (!hizmetId || !veterinerId || !secilenTarih) {
+                    return;
+                }
+
+                saatler.text("Uygun saatler yükleniyor...");
+
+                saatIstegi = $.getJSON(
+                    '@Url.Action("UygunSaatler", "Randevular")',
+                  {
+    hizmetId: hizmetId,
+    veterinerId: veterinerId,
+    tarih: secilenTarih,
+    mevcutRandevuId: randevuId > 0 ? randevuId : null
+}
+                )
+                .done(function (sonuc) {
+
+                    saatler.empty();
+
+                    if (sonuc.length === 0) {
+
+                        saatler.append(
+                            $("<span>")
+                                .addClass("text-muted")
+                                .text("Seçilen tarihte uygun saat bulunamadı.")
+                        );
+
+                        return;
+                    }
+
+                    sonuc.forEach(function (deger) {
+
+                        const dugme = $("<button>")
+                            .attr("type", "button")
+                            .attr("aria-pressed", "false")
+                            .addClass("btn btn-outline-success saat-dugmesi")
+                            .text(deger);
+
+                        dugme.on("click", function () {
+
+                            $(".saat-dugmesi")
+                                .removeClass("active")
+                                .attr("aria-pressed", "false");
+
+                            $(this)
+                                .addClass("active")
+                                .attr("aria-pressed", "true");
+
+                            saat.val(deger);
+                            kaydet.prop("disabled", false);
+                        });
+
+                 saatler.append(dugme);
+
+    if (deger === ilkSaat) {
+        dugme.trigger("click");
+    }
+
+});
+
+ilkSaat = "";
+
+})
+.fail(function (istek, durum) {
+
+                    if (durum !== "abort") {
+                        saatler.text(
+                            "Uygun saatler yüklenemedi. Tekrar deneyiniz."
+                        );
+                    }
+
+                });
+            }
+
+            veteriner.on("change", uygunSaatleriYukle);
+            tarih.on("change", uygunSaatleriYukle);
+
+            if (veteriner.val() && tarih.val()) {
+                uygunSaatleriYukle();
+            }
+
+        });
+    </script>
+}
