@@ -219,3 +219,112 @@ body {
     background-color: #e9ecef;
     color: #495057;
 }
+/* Randevu onaylama ve reddetme alanı */
+
+.randevu-karar-alani {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 16px 8px 4px;
+    border-top: 1px solid #dce6e2;
+    white-space: normal;
+}
+
+.randevu-karar-alani form {
+    margin: 0;
+}
+
+.karar-dugmesi {
+    min-width: 96px;
+    padding: 7px 18px;
+    border-radius: 7px;
+    font-weight: 500;
+    transition: background-color 0.2s,
+                border-color 0.2s,
+                color 0.2s;
+}
+
+.randevu-karar-alani .btn-success {
+    background-color: #176b5d;
+    border-color: #176b5d;
+}
+
+.randevu-karar-alani .btn-success:hover {
+    background-color: #105448;
+    border-color: #105448;
+}
+
+.randevu-karar-alani .btn-outline-danger {
+    color: #b93838;
+    border-color: #b93838;
+}
+
+.randevu-karar-alani .btn-outline-danger:hover {
+    background-color: #b93838;
+    border-color: #b93838;
+    color: white;
+}
+
+@media (max-width: 576px) {
+    .randevu-karar-alani {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* Muayene kayıt sayfası */
+
+.muayene-hasta-bilgi {
+    background-color: #f0f7f5;
+    border: 1px solid #dceae5;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.muayene-hasta-bilgi strong {
+    color: #204b43;
+    font-weight: 600;
+}
+
+.muayene-notu {
+    min-height: 170px;
+    padding: 14px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.muayene-notu::placeholder {
+    color: #778782;
+    font-size: 0.95rem;
+}
+/* Tamamlanan muayene bilgileri */
+
+.muayene-sonuc-alani {
+    margin-top: 16px;
+    padding: 18px;
+    background-color: #f1f6fc;
+    border: 1px solid #dce7f5;
+    border-radius: 9px;
+    white-space: normal;
+}
+
+.muayene-sonuc-alani h2,
+.muayene-sonuc-alani h3 {
+    color: #285486;
+    font-weight: 600;
+}
+
+.muayene-not-metni {
+    color: #344740;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.randevu-karar-alani .btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}

@@ -17,8 +17,7 @@
 
 <section class="randevu-sayfasi">
 
-    <div class="d-flex justify-content-between
-                align-items-center flex-wrap gap-2 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
 
         <h1 class="h3 mb-0">Randevu detayları</h1>
 
@@ -31,8 +30,7 @@
 
     <div class="randevu-kart">
 
-        <div class="d-flex justify-content-between
-                    align-items-center flex-wrap gap-2 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
 
             <div>
                 <h2 class="h4 mb-1">
@@ -109,80 +107,75 @@
             </div>
         }
 
-     @if (Model.BaslangicZamani > DateTime.Now &&
-    (Model.Durum == RandevuDurumu.Bekliyor ||
-     Model.Durum == RandevuDurumu.Onaylandi))
-{
-    <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
-
-        @if (Model.Durum == RandevuDurumu.Bekliyor)
+        @if (Model.BaslangicZamani > DateTime.Now &&
+            (Model.Durum == RandevuDurumu.Bekliyor ||
+             Model.Durum == RandevuDurumu.Onaylandi))
         {
-            <a asp-action="Duzenle"
-               asp-route-id="@Model.Id"
-               class="btn btn-outline-success px-3">
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-4">
 
-                Randevuyu düzenle
+                @if (Model.Durum == RandevuDurumu.Bekliyor)
+                {
+                    <a asp-action="Duzenle"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-outline-success px-3">
+                        Randevuyu düzenle
+                    </a>
+                }
 
-            </a>
+                <form asp-action="Iptal"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      class="m-0"
+                      onsubmit="return confirm('Randevunuzu iptal etmek istediğinize emin misiniz?');">
+
+                    <button type="submit"
+                            class="btn btn-outline-danger px-3">
+                        Randevuyu iptal et
+                    </button>
+
+                </form>
+
+            </div>
         }
 
-        <form asp-action="Iptal"
-              asp-route-id="@Model.Id"
-              method="post"
-              class="m-0"
-              onsubmit="return confirm('Randevunuzu iptal etmek istediğinize emin misiniz?');">
+        @if (Model.Durum == RandevuDurumu.IptalEdildi ||
+             Model.Durum == RandevuDurumu.Reddedildi)
+        {
+            <div class="mt-4">
 
-            <button type="submit"
-                    class="btn btn-outline-danger px-3">
+                <form asp-action="Sil"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      onsubmit="return confirm('Bu randevu kaydı kalıcı olarak silinecek. Emin misiniz?');">
 
-                Randevuyu iptal et
+                    <button type="submit"
+                            class="btn btn-outline-danger px-3">
+                        Randevu kaydını sil
+                    </button>
 
-            </button>
+                </form>
 
-        </form>
+            </div>
+        }
 
-    </div>
-}
-
-@if (Model.Durum == RandevuDurumu.IptalEdildi ||
-     Model.Durum == RandevuDurumu.Reddedildi)
-{
-    <div class="mt-4">
-
-        <form asp-action="Sil"
-              asp-route-id="@Model.Id"
-              method="post"
-              onsubmit="return confirm('Bu randevu kaydı kalıcı olarak silinecek. Emin misiniz?');">
-
-            <button type="submit"
-                    class="btn btn-outline-danger px-3">
-
-                Randevu kaydını sil
-
-            </button>
-
-        </form>
-
-    </div>
-}
         @if (Model.Durum == RandevuDurumu.Tamamlandi)
         {
-            <hr class="my-4" />
+            <div class="muayene-sonuc-alani mt-4">
 
-            <h2 class="h5">Muayene notu</h2>
+                <h2 class="h5 mb-3">Muayene notu</h2>
 
-            @if (string.IsNullOrWhiteSpace(Model.MuayeneNotu))
-            {
-                <p class="text-muted mb-0">
-                    Henüz muayene notu eklenmedi.
-                </p>
-            }
-            else
-            {
-                <p class="mb-0">
-                    @Model.MuayeneNotu
-                </p>
-            }
+                @if (string.IsNullOrWhiteSpace(Model.MuayeneNotu))
+                {
+                    <p class="text-muted mb-0">
+                        Muayene notu eklenmedi.
+                    </p>
+                }
+                else
+                {
+                    <p class="muayene-not-metni mb-0">@Model.MuayeneNotu</p>
+                }
+
+            </div>
         }
 
     </div>

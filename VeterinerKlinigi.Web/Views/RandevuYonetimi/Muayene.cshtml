@@ -1,0 +1,135 @@
+@model VeterinerKlinigi.Web.ViewModels.MuayeneViewModel
+
+@{
+    ViewData["Title"] = "Muayene kaydı";
+}
+
+<section class="randevu-sayfasi">
+
+    <h1 class="h3 mb-2">Muayene kaydı</h1>
+
+    <p class="text-muted mb-4">
+        Hasta bilgilerini kontrol ederek muayene
+        notunuzu kaydedebilirsiniz.
+    </p>
+
+    <div class="randevu-kart">
+
+        <div class="muayene-hasta-bilgi">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="small text-muted mb-1">
+                        Evcil hayvan
+                    </div>
+
+                    <strong>@Model.HayvanAdi</strong>
+
+                    <div class="small text-muted">
+                        @Model.HayvanTuru
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="small text-muted mb-1">
+                        Hizmet
+                    </div>
+
+                    <strong>@Model.HizmetAdi</strong>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="small text-muted mb-1">
+                        Randevu tarihi
+                    </div>
+
+                    <strong>
+                        @Model.RandevuTarihi.ToString("dd.MM.yyyy")
+                    </strong>
+
+                    <div class="small text-muted">
+                        @Model.RandevuTarihi.ToString("HH:mm")
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <form asp-action="Muayene"
+              asp-route-id="@Model.RandevuId"
+              method="post"
+              onsubmit="return confirm('Muayeneyi tamamlamak istiyor musunuz?');">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="MuayeneNotu"
+                       class="form-label">
+                </label>
+
+                <textarea asp-for="MuayeneNotu"
+                          class="form-control muayene-notu"
+                          rows="7"
+                          maxlength="2000"
+                          placeholder="Muayene bulgularını ve yapılan işlemleri yazınız..."
+                          aria-describedby="karakterSayaci"></textarea>
+
+                <div class="d-flex justify-content-between mt-2">
+
+                    <span asp-validation-for="MuayeneNotu"
+                          class="text-danger small">
+                    </span>
+
+                    <span id="karakterSayaci"
+                          class="small text-muted">
+                        0 / 2000
+                    </span>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <button type="submit"
+                        class="btn btn-success px-4">
+                    Muayeneyi tamamla
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary px-3">
+                    Vazgeç
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const notAlani = document.getElementById("MuayeneNotu");
+        const sayac = document.getElementById("karakterSayaci");
+
+        function sayaciGuncelle() {
+            sayac.textContent = notAlani.value.length + " / 2000";
+        }
+
+        notAlani.addEventListener("input", sayaciGuncelle);
+
+        sayaciGuncelle();
+    </script>
+}
