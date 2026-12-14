@@ -74,8 +74,8 @@ namespace VeterinerKlinigi.Web.Areas.Identity.Pages.Account
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required]
-            [EmailAddress]
+            [Required(ErrorMessage = "E-posta adresinizi giriniz.")]
+            [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi giriniz.")]
             [Display(Name = "Email")]
             public string Email { get; set; }
 
@@ -83,8 +83,8 @@ namespace VeterinerKlinigi.Web.Areas.Identity.Pages.Account
             ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
             ///     directly from your code. This API may change or be removed in future releases.
             /// </summary>
-            [Required]
-            [StringLength(100, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = 6)]
+            [Required(ErrorMessage = "Parolanızı giriniz.")]
+            [StringLength(100, ErrorMessage = "Parola {2} ile {1} karakter arasında olmalıdır.", MinimumLength = 6)]
             [DataType(DataType.Password)]
             [Display(Name = "Password")]
             public string Password { get; set; }
@@ -95,7 +95,8 @@ namespace VeterinerKlinigi.Web.Areas.Identity.Pages.Account
             /// </summary>
             [DataType(DataType.Password)]
             [Display(Name = "Confirm password")]
-            [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+            [Required(ErrorMessage = "Parolanızı tekrar giriniz.")]
+            [Compare("Password", ErrorMessage = "Parolalar eşleşmiyor.")]
             public string ConfirmPassword { get; set; }
         }
 
@@ -119,23 +120,23 @@ namespace VeterinerKlinigi.Web.Areas.Identity.Pages.Account
                 var veritabani = HttpContext.RequestServices
     .GetRequiredService<VeterinerKlinigi.Web.Data.ApplicationDbContext>();
 
-using var islem = await veritabani.Database.BeginTransactionAsync();
+                using var islem = await veritabani.Database.BeginTransactionAsync();
 
-var result = await _userManager.CreateAsync(user, Input.Password);
+                var result = await _userManager.CreateAsync(user, Input.Password);
 
-if (result.Succeeded)
-{
-    result = await _userManager.AddToRoleAsync(user, "Üye");
-}
+                if (result.Succeeded)
+                {
+                    result = await _userManager.AddToRoleAsync(user, "Üye");
+                }
 
-if (result.Succeeded)
-{
-    await islem.CommitAsync();
-}
-else
-{
-    await islem.RollbackAsync();
-}
+                if (result.Succeeded)
+                {
+                    await islem.CommitAsync();
+                }
+                else
+                {
+                    await islem.RollbackAsync();
+                }
 
                 if (result.Succeeded)
                 {
@@ -165,7 +166,16 @@ else
                 }
                 foreach (var error in result.Errors)
                 {
-                    ModelState.AddModelError(string.Empty, error.Description);
+                    ModelState.AddModelError(string.Empty, error.Code switch
+                    {
+                        "PasswordRequiresDigit" => "Parolada en az bir rakam bulunmalıdır.",
+                        "PasswordRequiresLower" => "Parolada en az bir küçük harf bulunmalıdır.",
+                        "PasswordRequiresUpper" => "Parolada en az bir büyük harf bulunmalıdır.",
+                        "PasswordRequiresNonAlphanumeric" => "Parolada en az bir özel karakter bulunmalıdır.",
+                        "DuplicateUserName" or "DuplicateEmail" => "Bu e-posta adresiyle kayıt oluşturulamadı. Giriş yapmayı deneyin.",
+                        "InvalidEmail" or "InvalidUserName" => "Geçerli bir e-posta adresi giriniz.",
+                        _ => "Üyelik oluşturulamadı. Bilgilerinizi kontrol edip tekrar deneyin."
+                    });
                 }
             }
 

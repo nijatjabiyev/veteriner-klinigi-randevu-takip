@@ -1,8 +1,42 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Ana sayfa";
 }
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="klinik-giris">
+    <div>
+        <h1>Randevu ve hasta takibi</h1>
+        @if (User.IsInRole("Admin"))
+        {
+            <p>Klinik hizmetlerini, hekimleri ve çalışma saatlerini yönetin.</p>
+            <a class="btn btn-primary" asp-controller="Admin" asp-action="Index">Yönetim panelini aç</a>
+        }
+        else if (User.IsInRole("Veteriner"))
+        {
+            <p>Size atanan randevuları inceleyin ve muayene notlarınızı kaydedin.</p>
+            <a class="btn btn-primary" asp-controller="RandevuYonetimi" asp-action="Index">Randevuları görüntüle</a>
+        }
+        else if (User.IsInRole("Üye"))
+        {
+            <p>Aşı kayıtlarına Hayvanlarım sayfasından, muayene notlarına tamamlanan randevulardan ulaşabilirsiniz.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary" asp-controller="Randevular" asp-action="Olustur">Randevu al</a>
+                <a class="btn btn-outline-success" asp-controller="Hayvanlarim" asp-action="Index">Hayvanlarım</a>
+            </div>
+        }
+        else
+        {
+            <p>Evcil hayvanınız için uygun bir hekim ve saat seçin. Aşı tarihlerini ve muayene notlarını hesabınızdan takip edin.</p>
+            <a class="btn btn-primary me-2" asp-area="Identity" asp-page="/Account/Login">Giriş yap</a>
+            <a class="btn btn-outline-success" asp-area="Identity" asp-page="/Account/Register">Üye ol</a>
+        }
+    </div>
+    <svg viewBox="0 0 260 210" aria-hidden="true" fill="#20685e">
+        <circle cx="130" cy="105" r="100" fill="#d9eee6" />
+        <g transform="rotate(-12 130 105)">
+            <ellipse cx="76" cy="89" rx="14" ry="21" />
+            <ellipse cx="110" cy="62" rx="15" ry="23" />
+            <ellipse cx="151" cy="62" rx="15" ry="23" />
+            <ellipse cx="184" cy="89" rx="14" ry="21" />
+            <path d="M130 96 C103 96 68 144 85 161 Q95 172 116 165 Q130 160 144 165 Q165 172 175 161 C192 144 157 96 130 96" />
+        </g>
+    </svg>
+</section>

@@ -12,7 +12,7 @@ public class Hizmet
     public string Ad { get; set; } = string.Empty;
 
     [Display(Name = "Süre (dakika)")]
-    [Range(1, int.MaxValue, ErrorMessage = "Hizmet süresi en az 1 dakika olmalıdır.")]
+    [Range(1, 1439, ErrorMessage = "Hizmet süresi 1 ile 1439 dakika arasında olmalıdır.")]
     public int SureDakika { get; set; }
 
     [Display(Name = "Ücret (TL)")]

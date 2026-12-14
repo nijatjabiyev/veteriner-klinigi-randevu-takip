@@ -1,0 +1,46 @@
+﻿@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Giriş yap";
+}
+
+<section class="klinik-form randevu-kart">
+    <h1 class="h3">Giriş yap</h1>
+        <form id="account" novalidate asp-route-returnUrl="@Model.ReturnUrl" method="post">
+
+            <hr />
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="ornek@example.com" />
+                <label asp-for="Input.Email">E-posta</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder=" " />
+                <label asp-for="Input.Password">Parola</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="Input.RememberMe" class="form-check-input" />
+                <label asp-for="Input.RememberMe" class="form-check-label">Beni hatırla</label>
+            </div>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">Giriş yap</button>
+        </form>
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Üye ol</a>
+        <a asp-page="./ForgotPassword">Parolamı unuttum</a>
+        <a asp-page="./ResendEmailConfirmation">Onay e-postasını yeniden gönder</a>
+    </div>
+    @if (Model.ExternalLogins?.Count > 0)
+    {
+        <form asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            @foreach (var provider in Model.ExternalLogins)
+            {
+                <button type="submit" class="btn btn-outline-success mt-3" name="provider" value="@provider.Name">@provider.DisplayName ile devam et</button>
+            }
+        </form>
+    }
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,13 +1,14 @@
 @model VeterinerKlinigi.Web.Models.Veteriner
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Veteriner hekim bilgileri";
 }
 
-<h1>Details</h1>
+<section class="klinik-form randevu-kart">
+<h1 class="h3">Veteriner hekim bilgileri</h1>
 
 <div>
-    <h4>Veteriner</h4>
+
     <hr />
     <dl class="row">
     <dt class="col-sm-3">Ad soyad</dt>
@@ -33,6 +34,7 @@
 </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Düzenle</a>
+    <a asp-action="Index">Listeye dön</a>
 </div>
+</section>

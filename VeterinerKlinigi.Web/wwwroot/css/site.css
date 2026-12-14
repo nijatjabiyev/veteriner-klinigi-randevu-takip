@@ -328,3 +328,38 @@ body {
     opacity: 0.7;
     cursor: not-allowed;
 }
+
+/* Klinik ana sayfası ve yönetim ekranları */
+body { background: #f6f9f8; color: #263e39; }
+main h1 { color: #204b43; font-weight: 650; }
+.navbar .nav-link { color: #405e57; }
+.navbar .nav-link:hover { color: #17675f; text-decoration: underline; }
+.klinik-giris, .klinik-kisayol, .hayvanlar-sayfasi {
+    background: white;
+    border: 1px solid #dce8e4;
+    border-radius: 16px;
+    color: #405e57;
+}
+.hayvanlar-sayfasi { padding: clamp(1rem, 3vw, 2rem); }
+.klinik-giris {
+    margin: 4vh auto;
+    max-width: 1080px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(1.4rem, 5vw, 4.5rem);
+    gap: 2rem;
+}
+.klinik-giris p { max-width: 50ch; line-height: 1.7; margin: 1rem 0 1.6rem; }
+.klinik-giris svg { width: 29%; flex-shrink: 0; }
+.klinik-giris .btn { padding: .65rem 1.3rem; font-weight: 600; }
+.klinik-kisayol { display: block; height: 100%; padding: 1.6rem; text-decoration: none; }
+.klinik-kisayol h2 { color: #17675f; }
+.klinik-kisayol:hover, .klinik-kisayol:focus-visible { border-color: #17675f; }
+.klinik-form { max-width: 720px; margin: 1rem auto; overflow-wrap: anywhere; }
+.klinik-form label { margin-bottom: .35rem; font-weight: 500; }
+.klinik-form a { color: #10544d; margin-right: .7rem; }
+@media (max-width: 767px) {
+    .klinik-giris { flex-direction: column-reverse; align-items: start; margin-top: 1rem; gap: 1rem; }
+    .klinik-giris svg { width: 84px; }
+}

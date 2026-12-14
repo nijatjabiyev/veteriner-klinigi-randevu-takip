@@ -1,0 +1,115 @@
+@page
+@model VeterinerKlinigi.Web.Areas.Identity.Pages.Account.Manage.IndexModel
+
+@{
+    ViewData["Title"] = "Hesabım";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<section class="klinik-form randevu-kart">
+
+    <h1 class="h3 mb-2">Hesabım</h1>
+
+    <p class="text-muted">
+        Hesap bilgilerinizi görüntüleyebilir ve
+        telefon numaranızı güncelleyebilirsiniz.
+    </p>
+
+    <hr class="my-4" />
+
+    @if (!string.IsNullOrEmpty(Model.BasariMesaji))
+    {
+        <div class="alert alert-success" role="alert">
+            @Model.BasariMesaji
+        </div>
+    }
+
+    <form method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+
+            <label for="eposta" class="form-label">
+                E-posta adresi
+            </label>
+
+            <input id="eposta"
+                   type="text"
+                   class="form-control bg-light"
+                   value="@Model.Eposta"
+                   readonly />
+
+        </div>
+
+        <div class="mb-3">
+
+            <label for="rol" class="form-label">
+                Kullanıcı rolü
+            </label>
+
+            <input id="rol"
+                   type="text"
+                   class="form-control bg-light"
+                   value="@Model.Rol"
+                   readonly />
+
+        </div>
+
+        <div class="mb-4">
+
+            <label asp-for="Telefon"
+                   class="form-label"></label>
+
+            <input asp-for="Telefon"
+                   type="tel"
+                   class="form-control"
+                   autocomplete="tel"
+                   placeholder="05XX XXX XX XX" />
+
+            <span asp-validation-for="Telefon"
+                  class="text-danger"></span>
+
+            <div class="form-text">
+                Telefon numarası isteğe bağlıdır.
+            </div>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <button type="submit"
+                    class="btn btn-primary px-4">
+                Kaydet
+            </button>
+
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+                Ana sayfaya dön
+            </a>
+
+        </div>
+
+    </form>
+
+    <hr class="my-4" />
+
+    <h2 class="h5 mb-2">Hesap güvenliği</h2>
+
+    <p class="text-muted">
+        Hesabınızın parolasını buradan değiştirebilirsiniz.
+    </p>
+
+    <a asp-page="./ChangePassword"
+       class="btn btn-outline-success">
+        Parola değiştir
+    </a>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

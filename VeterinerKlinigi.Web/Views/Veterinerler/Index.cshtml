@@ -1,15 +1,15 @@
 @model IEnumerable<VeterinerKlinigi.Web.Models.Veteriner>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Veteriner hekimler";
 }
 <partial name="_SilmeUyarisi" />
-<h1>Index</h1>
-
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
+<div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Veteriner hekimler</h1>
+    <a asp-action="Create" class="btn btn-primary">Veteriner ekle</a>
+</div>
+<div class="table-responsive randevu-tablo-kart overflow-x-auto">
+<table class="table align-middle mb-0">
    <thead>
     <tr>
         <th>@Html.DisplayNameFor(model => model.AdSoyad)</th>
@@ -31,11 +31,12 @@
                @(item.Kullanici?.Email)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                <a class="btn btn-sm btn-outline-success" asp-action="Edit" asp-route-id="@item.Id">Düzenle</a>
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@item.Id">Detay</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Sil</a>
             </td>
         </tr>
 }
     </tbody>
 </table>
+</div>
