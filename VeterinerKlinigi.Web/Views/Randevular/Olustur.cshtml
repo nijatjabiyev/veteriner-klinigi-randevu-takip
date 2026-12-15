@@ -1,4 +1,4 @@
-@model VeterinerKlinigi.Web.ViewModels.RandevuFormViewModel
+﻿@model VeterinerKlinigi.Web.ViewModels.RandevuFormViewModel
 
 @{
     var duzenleme = Model.Id > 0;
@@ -216,7 +216,7 @@ let ilkSaat = '@(Model.Saat?.ToString("HH:mm"))';
                 }
 
                 veterinerIstegi = $.getJSON(
-                    '@Url.Action("VeterinerleriGetir", "Randevular")',
+                    '@Url.Content("~/api/veterinerler")',
                     { hizmetId: hizmetId }
                 )
                 .done(function (sonuc) {
@@ -263,7 +263,7 @@ let ilkSaat = '@(Model.Saat?.ToString("HH:mm"))';
                 saatler.text("Uygun saatler yükleniyor...");
 
                 saatIstegi = $.getJSON(
-                    '@Url.Action("UygunSaatler", "Randevular")',
+                    '@Url.Content("~/api/veterinerler/uygun-saatler")',
                   {
     hizmetId: hizmetId,
     veterinerId: veterinerId,
@@ -271,7 +271,8 @@ let ilkSaat = '@(Model.Saat?.ToString("HH:mm"))';
     mevcutRandevuId: randevuId > 0 ? randevuId : null
 }
                 )
-                .done(function (sonuc) {
+                .done(function (cevap) {
+                    const sonuc = cevap.saatler;
 
                     saatler.empty();
 

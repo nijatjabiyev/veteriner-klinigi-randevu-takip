@@ -1,3 +1,4 @@
+﻿using VeterinerKlinigi.Web.Dtos;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Web.Data;
 using VeterinerKlinigi.Web.Models;
@@ -552,4 +553,22 @@ public class RandevuService
 
         return etkilenen == 1;
     }
+
+    // Seçilen hizmeti veren veterinerleri listeler.
+    public async Task<List<VeterinerDto>> VeterinerleriGetirAsync(
+        int hizmetId)
+    {
+        return await _context.Veterinerler
+            .AsNoTracking()
+            .Where(v => v.Hizmetler.Any(h => h.Id == hizmetId))
+            .OrderBy(v => v.AdSoyad)
+            .Select(v => new VeterinerDto
+            {
+                Id = v.Id,
+                AdSoyad = v.AdSoyad,
+                UzmanlikAlanlari = v.UzmanlikAlanlari
+            })
+            .ToListAsync();
+    }
+
 }

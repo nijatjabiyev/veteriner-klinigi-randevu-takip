@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using VeterinerKlinigi.Web.Models;
@@ -55,17 +55,15 @@ public class RandevularController : Controller
 
         if (model.HizmetId.HasValue)
         {
-            model.Veterinerler = await _context.Veterinerler
-                .AsNoTracking()
-                .Where(v => v.Hizmetler.Any(
-                    h => h.Id == model.HizmetId.Value))
-                .OrderBy(v => v.AdSoyad)
+            var hekimler = await _randevuService.VeterinerleriGetirAsync(model.HizmetId.Value);
+
+            model.Veterinerler = hekimler
                 .Select(v => new SelectListItem
                 {
                     Value = v.Id.ToString(),
                     Text = v.AdSoyad
                 })
-                .ToListAsync();
+                .ToList();
         }
     }
 
@@ -84,69 +82,6 @@ public class RandevularController : Controller
         return View(model);
     }
 
-    [HttpGet]
-    public async Task<IActionResult> VeterinerleriGetir(int hizmetId)
-    {
-        if (hizmetId <= 0)
-            return BadRequest();
-
-        var veterinerler = await _context.Veterinerler
-            .AsNoTracking()
-            .Where(v => v.Hizmetler.Any(h => h.Id == hizmetId))
-            .OrderBy(v => v.AdSoyad)
-            .Select(v => new
-            {
-                id = v.Id,
-                adSoyad = v.AdSoyad
-            })
-            .ToListAsync();
-
-        return Json(veterinerler);
-    }
-    [HttpGet]
-public async Task<IActionResult> UygunSaatler(
-    int veterinerId,
-    int hizmetId,
-    DateOnly tarih,
-    int? mevcutRandevuId = null)
-{
-    if (!ModelState.IsValid ||
-        veterinerId <= 0 ||
-        hizmetId <= 0 ||
-        tarih == default)
-    {
-        return BadRequest();
-    }
-
-    if (mevcutRandevuId.HasValue)
-    {
-        var sahipId = _kullaniciYoneticisi.GetUserId(User);
-
-        if (sahipId == null)
-            return Challenge();
-
-        var randevuVar = await _context.Randevular
-            .AnyAsync(r =>
-                r.Id == mevcutRandevuId.Value &&
-                r.EvcilHayvan != null &&
-                r.EvcilHayvan.SahipId == sahipId &&
-                r.Durum == RandevuDurumu.Bekliyor &&
-                r.BaslangicZamani > DateTime.Now);
-
-        if (!randevuVar)
-            return NotFound();
-    }
-
-    var saatler = await _randevuService
-        .UygunSaatleriGetirAsync(
-            veterinerId,
-            hizmetId,
-            tarih,
-            mevcutRandevuId);
-
-    return Json(
-        saatler.Select(s => s.ToString("HH:mm")));
-}
     [HttpPost]
 [ValidateAntiForgeryToken]
 public async Task<IActionResult> Olustur(
