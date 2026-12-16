@@ -1,3 +1,4 @@
+﻿using VeterinerKlinigi.Web.Mcp;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Web.Services;
@@ -16,6 +17,13 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<RandevuService>();
+builder.Services.AddScoped<AsiService>();
+
+// MCP sunucusu ve klinik araçları
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithTools<KlinikAraclari>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -37,6 +45,10 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+// MCP araçlarına yalnızca üye rolündeki kullanıcılar erişebilir.
+app.MapMcp("/mcp")
+    .RequireAuthorization(policy => policy.RequireRole("Üye"));
 
 app.MapControllerRoute(
     name: "default",
