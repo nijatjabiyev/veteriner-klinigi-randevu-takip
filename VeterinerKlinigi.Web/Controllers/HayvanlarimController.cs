@@ -1,9 +1,10 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using VeterinerKlinigi.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Web.Data;
+using VeterinerKlinigi.Web.Services;
 
 namespace VeterinerKlinigi.Web.Controllers;
 
@@ -55,6 +56,10 @@ public async Task<IActionResult> EkleKaydet()
     await TryUpdateModelAsync(hayvan, "",
         h => h.Ad, h => h.Tur, h => h.Irk, h => h.DogumTarihi, h => h.Kilo);
 
+    hayvan.Ad = hayvan.Ad?.Trim() ?? string.Empty;
+    hayvan.Tur = hayvan.Tur?.Trim() ?? string.Empty;
+    hayvan.Irk = hayvan.Irk?.Trim() ?? string.Empty;
+
     if (hayvan.DogumTarihi > DateOnly.FromDateTime(DateTime.Today))
         ModelState.AddModelError(nameof(hayvan.DogumTarihi),
             "Doğum tarihi bugünden sonra olamaz.");
@@ -99,6 +104,10 @@ public async Task<IActionResult> DuzenleKaydet(int id)
 
     await TryUpdateModelAsync(hayvan, "",
         h => h.Ad, h => h.Tur, h => h.Irk, h => h.DogumTarihi, h => h.Kilo);
+
+    hayvan.Ad = hayvan.Ad?.Trim() ?? string.Empty;
+    hayvan.Tur = hayvan.Tur?.Trim() ?? string.Empty;
+    hayvan.Irk = hayvan.Irk?.Trim() ?? string.Empty;
 
     if (hayvan.DogumTarihi > DateOnly.FromDateTime(DateTime.Today))
     {
@@ -198,6 +207,8 @@ public async Task<IActionResult> AsiEkleKaydet(int id)
     await TryUpdateModelAsync(kayit, "",
         a => a.AsiAdi, a => a.YapildigiTarih, a => a.SonrakiDozTarihi);
 
+    kayit.AsiAdi = kayit.AsiAdi?.Trim() ?? string.Empty;
+
     if (kayit.YapildigiTarih > DateOnly.FromDateTime(DateTime.Today))
     {
         ModelState.AddModelError(nameof(kayit.YapildigiTarih),
@@ -259,6 +270,8 @@ public async Task<IActionResult> AsiDuzenleKaydet(int id)
     await TryUpdateModelAsync(kayit, "",
         a => a.AsiAdi, a => a.YapildigiTarih, a => a.SonrakiDozTarihi);
 
+    kayit.AsiAdi = kayit.AsiAdi?.Trim() ?? string.Empty;
+
     if (kayit.YapildigiTarih > DateOnly.FromDateTime(DateTime.Today))
     {
         ModelState.AddModelError(nameof(kayit.YapildigiTarih),
@@ -318,7 +331,7 @@ public async Task<IActionResult> AsiSilOnayla(int id)
     return RedirectToAction(nameof(Detay), new { id = hayvanId });
 }
     [HttpGet]
-public async Task<IActionResult> Detay(int id)
+public async Task<IActionResult> Detay(int id, [FromServices] AsiService asiService)
 {
     var sahipId = _kullaniciYoneticisi.GetUserId(User);
     if (sahipId == null)
@@ -326,12 +339,12 @@ public async Task<IActionResult> Detay(int id)
 
     var hayvan = await _context.EvcilHayvanlar
         .AsNoTracking()
-        .Include(h => h.AsiKayitlari)
         .FirstOrDefaultAsync(h => h.Id == id && h.SahipId == sahipId);
 
     if (hayvan == null)
         return NotFound();
 
+    hayvan.AsiKayitlari = await asiService.HayvanAsilariniGetirAsync(sahipId, id);
     return View(hayvan);
 }
 }

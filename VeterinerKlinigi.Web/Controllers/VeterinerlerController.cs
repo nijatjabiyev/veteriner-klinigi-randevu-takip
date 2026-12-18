@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -68,6 +68,9 @@ public async Task<IActionResult> Create(
     int[] secilenHizmetler,
     [FromServices] UserManager<IdentityUser> kullaniciYoneticisi)
 {
+    veteriner.AdSoyad = veteriner.AdSoyad?.Trim() ?? string.Empty;
+    veteriner.UzmanlikAlanlari = veteriner.UzmanlikAlanlari?.Trim() ?? string.Empty;
+
     var hizmetIdleri = secilenHizmetler.Distinct().ToArray();
     var hizmetler = await _context.Hizmetler
         .Where(h => hizmetIdleri.Contains(h.Id))
@@ -159,6 +162,9 @@ public async Task<IActionResult> Edit(int id, int[] secilenHizmetler)
 
     await TryUpdateModelAsync(veteriner, "",
         v => v.AdSoyad, v => v.UzmanlikAlanlari);
+
+    veteriner.AdSoyad = veteriner.AdSoyad?.Trim() ?? string.Empty;
+    veteriner.UzmanlikAlanlari = veteriner.UzmanlikAlanlari?.Trim() ?? string.Empty;
 
     var hizmetIdleri = secilenHizmetler.Distinct().ToArray();
     var hizmetler = await _context.Hizmetler

@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Web.Data;
 using VeterinerKlinigi.Web.Dtos;
+using VeterinerKlinigi.Web.Models;
 
 namespace VeterinerKlinigi.Web.Services;
 
@@ -11,6 +12,23 @@ public class AsiService
     public AsiService(ApplicationDbContext context)
     {
         _context = context;
+    }
+
+    private IQueryable<AsiKaydi> UyeninAsilari(string sahipId)
+    {
+        return _context.AsiKayitlari.AsNoTracking()
+            .Where(a => a.EvcilHayvan != null && a.EvcilHayvan.SahipId == sahipId)
+            .OrderByDescending(a => a.YapildigiTarih);
+    }
+
+    public async Task<List<AsiKaydi>> HayvanAsilariniGetirAsync(string sahipId, int hayvanId)
+    {
+        if (string.IsNullOrWhiteSpace(sahipId))
+            return new List<AsiKaydi>();
+
+        return await UyeninAsilari(sahipId)
+            .Where(a => a.EvcilHayvanId == hayvanId)
+            .ToListAsync();
     }
 
     // Yalnızca giriş yapan üyeye ait aşı kayıtlarını getirir.
@@ -26,13 +44,8 @@ public class AsiService
 
         hayvanAdi = hayvanAdi.Trim();
 
-        return await _context.AsiKayitlari
-            .AsNoTracking()
-            .Where(a =>
-                a.EvcilHayvan != null &&
-                a.EvcilHayvan.SahipId == sahipId &&
-                a.EvcilHayvan.Ad == hayvanAdi)
-            .OrderByDescending(a => a.YapildigiTarih)
+        return await UyeninAsilari(sahipId)
+            .Where(a => a.EvcilHayvan!.Ad == hayvanAdi)
             .Select(a => new AsiTakvimiDto
             {
                 EvcilHayvanId = a.EvcilHayvanId,

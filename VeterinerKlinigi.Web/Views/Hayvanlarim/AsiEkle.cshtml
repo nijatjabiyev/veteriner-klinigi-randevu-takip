@@ -1,4 +1,4 @@
-@model VeterinerKlinigi.Web.Models.AsiKaydi
+﻿@model VeterinerKlinigi.Web.Models.AsiKaydi
 
 @{
     ViewData["Title"] = "Aşı kaydı ekle";
@@ -14,7 +14,9 @@
 
         <div class="mb-3">
             <label asp-for="AsiAdi" class="form-label"></label>
-            <input asp-for="AsiAdi" class="form-control" maxlength="100" />
+            <input asp-for="AsiAdi" class="form-control" maxlength="100"
+                   oninput="if (this.value !== this.value.trimStart()) this.value = this.value.trimStart()"
+                   onblur="this.value = this.value.trim()" />
             <span asp-validation-for="AsiAdi" class="text-danger"></span>
         </div>
 

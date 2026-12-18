@@ -54,6 +54,31 @@ Tarayıcıda terminalin gösterdiği adresi açın. Örneklerde [localhost:5076]
 2. Admin olarak **Yönetim paneli** üzerinden hizmet ve klinik çalışma saatlerini ekleyin. Hekimi ilgili kullanıcı hesabına bağlayın, vereceği hizmetleri seçin ve müsaitlik tanımlayın.
 3. Üye hesabında **Hayvanlarım** üzerinden bir hayvan ekleyin. **Randevu al** sayfasında hekimin çalıştığı gelecek bir tarihi seçin.
 
+### İsteğe bağlı örnek kayıtlar
+
+Geliştirme ortamında boş bir veritabanını sunuma hazırlamak için migration işleminden sonra aşağıdaki komutu proje klasöründe çalıştırın. Uygulama açıksa önce durdurun. Yerel deneme hesapları için büyük harf, küçük harf, rakam ve özel karakter içeren ayrı bir parola seçin. Parolayı GitHub’a eklemeyin.
+
+```powershell
+& {
+    $parola = Read-Host "Örnek hesapların parolası" -AsSecureString
+    $env:OrnekParola = [System.Net.NetworkCredential]::new("", $parola).Password
+    try {
+        dotnet run -- --OrnekVeri=true
+    } finally {
+        Remove-Item Env:OrnekParola -ErrorAction SilentlyContinue
+    }
+}
+```
+
+| Hesap | Örnek kullanım |
+| --- | --- |
+| `demo.uye1@example.com` ile `demo.uye6@example.com` arası | Her üyede iki hayvan bulunur. İlk üye Boncuk ve Max’in aşılarını ve randevularını görebilir. |
+| `demo.hekim1@example.com` ile `demo.hekim5@example.com` arası | İlk hekim Elif Demir’dir. Her hekim kendi randevularını yönetir. |
+
+Boş klinikte 10 hizmet, haftanın 7 günü için mesai ve 35 hekim müsaitliği tanımlanır. 12 hayvanın 24 aşı kaydı ve 24 randevusu vardır. Randevu tarihleri ilk yükleme gününe göre belirlenir. Sekiz tamamlanan muayenenin notu vardır.
+
+Yükleyici mevcut kayıtları silmez. Aynı isimdeki hizmetleri ve kayıtlı mesai saatlerini kullanır, eksik günleri ekler. Örnek hesap adreslerinden biri kullanımda ise ekleme yapılmaz. Normal başlatma için sonraki çalıştırmalarda `dotnet run` yeterlidir. Örnek kullanıcılar ve kayıtlar seçilen veritabanında kalır.
+
 ## Randevu akışı
 
 RandevuService, klinik çalışma saatleriyle hekim müsaitliğinin kesiştiği aralıkta 15 dakika arayla başlangıç saatleri sunar. Hizmetin tamamı bu aralığa sığmalıdır. Örneğin müsaitliği 12.00’de sona eren bir hekim için 30 dakikalık muayenenin son başlangıcı 11.30’dur.
@@ -61,6 +86,67 @@ RandevuService, klinik çalışma saatleriyle hekim müsaitliğinin kesiştiği 
 ![Pamuk için hizmet, hekim ve saat seçimi](docs/randevu.webp)
 
 Kayıt sırasında servis hayvanın sahibini ve uygunluğu yeniden kontrol eder. Aynı hekimin veya aynı hayvanın çakışan randevuları engellenir. Reddedilmiş ve iptal edilmiş kayıtlar saati kapatmaz. Yeni randevu **Bekliyor** durumuyla kaydedilir.
+
+## Klinik ve hasta takibi
+
+Aşağıdaki ekranlar farklı test kayıtlarından alınmıştır. Görselleri tam boyutta incelemek için üzerlerine tıklayabilirsiniz.
+
+### Yönetim paneli
+
+Admin, klinik çalışma saatlerini ve hekimlerin müsait olduğu zamanları ayrı ayrı tanımlar. Hizmet süresi ve ücretini **Hizmetler** bölümünden düzenler.
+
+![Randevu, hizmet, hekim ve çalışma saati yönetimine açılan beş kart](docs/yonetim-paneli.webp)
+
+### Klinik randevuları
+
+Yönetici tüm hekimlerin randevularını aynı listede görür. Bekleyen yedi talep tarih sırasıyla listenin başında yer alır.
+
+![Yedi bekleyen randevunun hekimleri, hizmetleri, saatleri ve ücretleri](docs/admin-randevulari.webp)
+
+<details>
+<summary>Tamamlanan, onaylanan ve reddedilen randevuları göster</summary>
+
+![Klinik listesinin devamında farklı hayvanların randevu durumları](docs/randevu-gecmisi.webp)
+
+</details>
+
+### Veteriner hekimler ve hizmetler
+
+Yönetici her hekimin uzmanlık alanını ve bağlı olduğu kullanıcı hesabını görebilir. Hizmet listesinden randevu sürelerini ve ücretleri düzenleyebilir.
+
+<details>
+<summary>Altı hekimin uzmanlık alanlarını ve örnek hesaplarını göster</summary>
+
+![Veteriner hekimler ve hesapları](docs/veterinerler.webp)
+
+</details>
+
+<details>
+<summary>On hizmetin sürelerini ve ücretlerini göster</summary>
+
+![Muayeneden beslenme danışmanlığına kadar klinik hizmetleri](docs/hizmetler.webp)
+
+</details>
+
+### Veterinerin randevuları
+
+Veteriner, kendisine atanan randevuların saatlerini ve durumlarını aynı tabloda görür. Sağ üstteki sayaç karar bekleyen talepleri gösterir.
+
+![Deniz Kaya’ya atanmış onaylanan, reddedilen ve iptal edilen randevular](docs/hekim-randevulari.webp)
+
+### Evcil hayvan ve aşı geçmişi
+
+Üye, **Hayvanlarım** sayfasından hayvanın detayına girerek aşı geçmişini takip eder. Bu örnekte Pamuk’un karma aşısı 10 Aralık 2026’da yapılmış, sonraki doz 10 Ocak 2027 için planlanmıştır.
+
+![Pamuk’un türü, ırkı, doğum tarihi, kilosu ve karma aşı kaydı](docs/asi-gecmisi.webp)
+
+### Tamamlanan muayenenin notu
+
+Üye, **Randevularım → Detay** bölümünde tamamlanan muayenenin notunu okuyabilir. Elif Demir, Boncuk’un 6 Aralık 2026 tarihli muayenesine şu notu ekledi.
+
+> Genel kontrol yapıldı. Aşı takvimi gözden geçirildi.
+
+![Boncuk’un 10.00–10.30 arasındaki tamamlanan muayenesi ve Elif Demir’in notu](docs/muayene-notu.webp)
 
 ## Veri modeli
 
@@ -186,7 +272,71 @@ Sunucu `/mcp` adresinde Streamable HTTP üzerinden çalışır. Üye rolü gerek
 | `asi_takvimi` | hayvanAdi | Üyenin aynı adlı hayvanlarının aşı kayıtları ve sonraki doz tarihleri |
 | `randevu_olustur` | evcilHayvanId, veterinerId, hizmetId, tarih, saat | Bekleyen randevu veya işlemin neden yapılamadığı |
 
-MVC, REST ve MCP randevu işlemlerinde RandevuService kullanır. AsiService aşı kayıtlarını oturumdaki üyenin kimliğine göre filtreler. Hayvan sahibi kimliği araç parametresi olarak alınmaz.
+MVC, REST ve MCP randevu işlemlerinde RandevuService kullanır. MVC hayvan detayında kimlikle, MCP ise adla arama yapar. Her ikisi de AsiService üzerinden yalnızca oturumdaki üyenin hayvanlarına ait aşı kayıtlarını getirir. Hayvan sahibi kimliği araç parametresi olarak alınmaz.
+
+### MCP testini tekrarlama
+
+1. Kurulumdaki örnek kayıtları oluşturduysanız **demo.uye1@example.com** hesabıyla ve kurulumda seçtiğiniz parolayla giriş yapın. Kendi üye hesabınızla deniyorsanız kodda Boncuk yerine aşı kaydı olan hayvanınızın adını yazın.
+2. Uygulamanın **Hayvanlarım** sayfasında F12 ile geliştirici araçlarını açın. Aşağıdaki kodu inceleyip Konsol sekmesinde çalıştırın. İstekler açık üye oturumunu kullanır ve kayıtları değiştirmez.
+3. Konsolda dört araç adını ve Boncuk için iki aşı kaydını görmelisiniz. Sonraki doz tarihlerini **Hayvanlarım → Boncuk → Detay** ekranıyla karşılaştırın. Aşağıdaki Pamuk görselleri ayrı bir test oturumuna aittir.
+
+<details>
+<summary>Tarayıcıda çalışan JavaScript MCP istemcisi</summary>
+
+```javascript
+(async () => {
+  const headers = {
+    "Content-Type": "application/json",
+    Accept: "application/json, text/event-stream"
+  };
+  async function istek(method, params, id) {
+    const r = await fetch("/mcp", {
+      method: "POST", headers, credentials: "same-origin", redirect: "manual",
+      body: JSON.stringify({ jsonrpc: "2.0", id, method, params })
+    });
+    if (r.type === "opaqueredirect") throw Error("Üye hesabıyla giriş yapın.");
+    if (!r.ok) throw Error("HTTP " + r.status);
+    if (id === undefined) return;
+    const sid = r.headers.get("Mcp-Session-Id");
+    if (sid) headers["Mcp-Session-Id"] = sid;
+    let mesaj;
+    if (r.headers.get("Content-Type")?.includes("text/event-stream")) {
+      const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+      let metin = "";
+      try {
+        while (!mesaj) {
+          const { value, done } = await reader.read();
+          if (done) throw Error("MCP yanıtı eksik.");
+          const olaylar = (metin + value).split(/\r?\n\r?\n/);
+          metin = olaylar.pop();
+          for (const olay of olaylar) {
+            const veri = olay.split(/\r?\n/).filter(x => x.startsWith("data:"))
+              .map(x => x.slice(5)).join("\n").trim();
+            if (!veri) continue;
+            const m = JSON.parse(veri);
+            if (m.id === id) { mesaj = m; break; }
+          }
+        }
+      } finally { await reader.cancel(); }
+    } else mesaj = await r.json();
+    if (mesaj.error) throw Error(mesaj.error.message);
+    return mesaj.result;
+  }
+  const bilgi = await istek("initialize", {
+    protocolVersion: "2025-06-18", capabilities: {},
+    clientInfo: { name: "KlinikTest", version: "1.0" }
+  }, 1);
+  headers["MCP-Protocol-Version"] = bilgi.protocolVersion;
+  await istek("notifications/initialized", {});
+  console.table((await istek("tools/list", {}, 2)).tools.map(t => t.name));
+  const sonuc = await istek("tools/call", {
+    name: "asi_takvimi", arguments: { hayvanAdi: "Boncuk" }
+  }, 3);
+  console.log(sonuc.content[0].text);
+})();
+```
+
+</details>
 
 ### İstemci üzerinden okuma
 

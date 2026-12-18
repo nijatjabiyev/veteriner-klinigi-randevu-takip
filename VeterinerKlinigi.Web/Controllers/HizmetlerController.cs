@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -58,6 +58,8 @@ namespace VeterinerKlinigi.Web.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Ad,SureDakika,Ucret")] Hizmet hizmet)
         {
+            hizmet.Ad = hizmet.Ad?.Trim() ?? string.Empty;
+
             if (ModelState.IsValid)
             {
                 _context.Add(hizmet);
@@ -94,6 +96,8 @@ namespace VeterinerKlinigi.Web.Controllers
             {
                 return NotFound();
             }
+
+            hizmet.Ad = hizmet.Ad?.Trim() ?? string.Empty;
 
             if (ModelState.IsValid)
             {

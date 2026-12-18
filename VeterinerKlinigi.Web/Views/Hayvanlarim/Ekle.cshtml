@@ -1,4 +1,4 @@
-@model VeterinerKlinigi.Web.Models.EvcilHayvan
+﻿@model VeterinerKlinigi.Web.Models.EvcilHayvan
 
 @{
     ViewData["Title"] = "Hayvan ekle";
@@ -11,19 +11,25 @@
 
     <div class="mb-3">
         <label asp-for="Ad" class="form-label"></label>
-        <input asp-for="Ad" class="form-control" />
+        <input asp-for="Ad" class="form-control"
+               oninput="if (this.value !== this.value.trimStart()) this.value = this.value.trimStart()"
+               onblur="this.value = this.value.trim()" />
         <span asp-validation-for="Ad" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Tur" class="form-label"></label>
-        <input asp-for="Tur" class="form-control" />
+        <input asp-for="Tur" class="form-control"
+               oninput="if (this.value !== this.value.trimStart()) this.value = this.value.trimStart()"
+               onblur="this.value = this.value.trim()" />
         <span asp-validation-for="Tur" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
         <label asp-for="Irk" class="form-label"></label>
-        <input asp-for="Irk" class="form-control" />
+        <input asp-for="Irk" class="form-control"
+               oninput="if (this.value !== this.value.trimStart()) this.value = this.value.trimStart()"
+               onblur="this.value = this.value.trim()" />
         <span asp-validation-for="Irk" class="text-danger"></span>
     </div>
 

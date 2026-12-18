@@ -130,4 +130,13 @@ if (app.Environment.IsDevelopment())
     }
 }
 
+if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("OrnekVeri"))
+{
+    using var kapsam = app.Services.CreateScope();
+    await OrnekVeriler.YukleAsync(
+        kapsam.ServiceProvider.GetRequiredService<ApplicationDbContext>(),
+        kapsam.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>(),
+        app.Configuration["OrnekParola"]);
+}
+
 app.Run();
