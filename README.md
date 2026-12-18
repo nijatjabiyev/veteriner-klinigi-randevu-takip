@@ -130,15 +130,15 @@ Yönetici her hekimin uzmanlık alanını ve bağlı olduğu kullanıcı hesabı
 
 ### Veterinerin randevuları
 
-Veteriner, kendisine atanan randevuların saatlerini ve durumlarını aynı tabloda görür. Sağ üstteki sayaç karar bekleyen talepleri gösterir.
+Veteriner, kendisine atanan randevuların saatlerini ve durumlarını aynı tabloda görür. Elif Demir’in altı randevusundan ikisi onay bekliyor. Bunlar Boncuk’un aşı ve Mia’nın muayene randevuları.
 
-![Deniz Kaya’ya atanmış onaylanan, reddedilen ve iptal edilen randevular](docs/hekim-randevulari.webp)
+![Elif Demir’in Boncuk, Mia ve Atlas için aldığı randevular](docs/hekim-randevulari.webp)
 
 ### Evcil hayvan ve aşı geçmişi
 
-Üye, **Hayvanlarım** sayfasından hayvanın detayına girerek aşı geçmişini takip eder. Bu örnekte Pamuk’un karma aşısı 10 Aralık 2026’da yapılmış, sonraki doz 10 Ocak 2027 için planlanmıştır.
+Üye, **Hayvanlarım** sayfasından hayvanın detayına girerek aşı geçmişini takip eder. Boncuk’un karma aşısı için sonraki doz tarihi 23 Aralık 2026, kuduz aşısı için 12 Nisan 2027 olarak kayıtlıdır.
 
-![Pamuk’un türü, ırkı, doğum tarihi, kilosu ve karma aşı kaydı](docs/asi-gecmisi.webp)
+![Boncuk’un bilgileri ile kuduz ve karma aşılarının uygulama ve sonraki doz tarihleri](docs/asi-gecmisi.webp)
 
 ### Tamamlanan muayenenin notu
 
